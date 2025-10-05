@@ -1,6 +1,63 @@
 import { GoogleGenerativeAI } from "@google/generative-ai";
 import { useEffect, useState } from "react";
 
+// Scroll to top component
+function ScrollToTop() {
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const toggleVisibility = () => {
+      if (window.pageYOffset > 300) {
+        setIsVisible(true);
+      } else {
+        setIsVisible(false);
+      }
+    };
+
+    window.addEventListener('scroll', toggleVisibility);
+    return () => window.removeEventListener('scroll', toggleVisibility);
+  }, []);
+
+  const scrollToTop = () => {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  };
+
+  if (!isVisible) return null;
+
+  return (
+    <button
+      onClick={scrollToTop}
+      style={{
+        position: 'fixed',
+        bottom: '80px',
+        right: '20px',
+        background: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
+        border: 'none',
+        borderRadius: '50%',
+        width: '50px',
+        height: '50px',
+        cursor: 'pointer',
+        zIndex: 1000,
+        boxShadow: '0 4px 20px rgba(245, 87, 108, 0.3)',
+        transition: 'all 0.3s ease'
+      }}
+      onMouseEnter={(e) => {
+        e.target.style.transform = 'translateY(-2px)';
+        e.target.style.boxShadow = '0 8px 30px rgba(245, 87, 108, 0.4)';
+      }}
+      onMouseLeave={(e) => {
+        e.target.style.transform = 'translateY(0)';
+        e.target.style.boxShadow = '0 4px 20px rgba(245, 87, 108, 0.3)';
+      }}
+    >
+      <span style={{ color: 'white', fontSize: '20px' }}>↑</span>
+    </button>
+  );
+}
+
 export default function App() {
   const [loading, setLoading] = useState(false);
   const [quiz, setQuiz] = useState([]);
@@ -471,6 +528,38 @@ export default function App() {
           </div>
         )}
       </div>
+      
+      {/* Footer */}
+      <footer style={{
+        background: 'rgba(255, 255, 255, 0.1)',
+        backdropFilter: 'blur(20px)',
+        border: '1px solid rgba(255, 255, 255, 0.2)',
+        padding: '24px',
+        textAlign: 'center',
+        marginTop: '40px'
+      }}>
+        <div style={{
+          maxWidth: '1000px',
+          margin: '0 auto',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          flexWrap: 'wrap',
+          gap: '16px'
+        }}>
+          <div style={{ color: 'rgba(255, 255, 255, 0.8)' }}>
+            © 2024 Inquizzitive. Built for Hacktoberfest 🎃
+          </div>
+          <div style={{ display: 'flex', gap: '20px' }}>
+            <a href="#" style={{ color: 'rgba(255, 255, 255, 0.8)', textDecoration: 'none' }}>About</a>
+            <a href="#" style={{ color: 'rgba(255, 255, 255, 0.8)', textDecoration: 'none' }}>Contribute</a>
+            <a href="#" style={{ color: 'rgba(255, 255, 255, 0.8)', textDecoration: 'none' }}>Contact</a>
+          </div>
+        </div>
+      </footer>
+      
+      {/* Scroll to Top Button */}
+      <ScrollToTop />
     </div>
   );
 }
